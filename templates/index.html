@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Simple Calculator</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Container starts here -->
+    <div class="container">
+
+        <h1>Simple Calculator</h1>
+
+        <form method="POST">
+
+            <label>First Number:</label><br>
+            <input type="number" name="num1"><br><br>
+
+            <label>Second Number:</label><br>
+            <input type="number" name="num2"><br><br>
+
+            <label>Choose Operation:</label><br>
+
+            <select name="operation">
+                <option value="add">Addition</option>
+                <option value="sub">Subtraction</option>
+                <option value="mul">Multiplication</option>
+                <option value="div">Division</option>
+            </select>
+
+            <br><br>
+
+            <button type="submit">Calculate</button>
+
+        </form>
+
+        {% if result is not none %}
+            <h2>Result: {{ result }}</h2>
+        {% endif %}
+
+    </div>
+    <!-- Container ends here -->
+
+</body>
+
+</html>
